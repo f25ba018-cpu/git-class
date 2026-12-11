@@ -2,9 +2,9 @@
 // 授業用の出発点です。わざとシンプルに作ってあります。
 // 改善は GitHub の Issue を1つずつ担当して進めてください。
 
-const savedTasks = localStorage.getItem('tasks');
-let tasks = savedTasks ? JSON.parse(savedTasks) : [];
-let nextId = tasks.reduce((maxId, task) => Math.max(maxId, task.id), 0) + 1;
+let tasks = [];
+let nextId = 1;
+let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
@@ -12,6 +12,14 @@ const dueDateInput = document.getElementById('due-date-input');
 const searchInput = document.getElementById('search-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
+const filterButtons = document.querySelectorAll('.filter-button');
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    render();
+  });
+});
 
 searchInput.addEventListener('input', () => {
   keyword = searchInput.value;
@@ -27,7 +35,7 @@ form.addEventListener('submit', (event) => {
     id: nextId,
     title: title,
     done: false,
-    dueDate: dueDateInput.value,
+    dueDate: dueDateInput.value || null
   });
   nextId += 1;
   input.value = '';
@@ -45,7 +53,13 @@ function render() {
     String(today.getDate()).padStart(2, '0'),
   ].join('-');
 
-  tasks.filter((task) => task.title.includes(keyword)).forEach((task) => {
+  const sortedTasks = [...tasks].sort((a, b) => {
+    if (!a.dueDate) return b.dueDate ? 1 : 0;
+    if (!b.dueDate) return -1;
+    return a.dueDate.localeCompare(b.dueDate);
+  });
+
+  sortedTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
     if (!task.done && task.dueDate && task.dueDate < todayString) {
@@ -63,6 +77,26 @@ function render() {
     const span = document.createElement('span');
     span.className = 'task-text';
     span.textContent = task.title;
+    //編集
+    const editButton = document.createElement('button');
+    editButton.className = 'edit-button';
+    editButton.textContent = '編集';
+    editButton.addEventListener('click', () => {
+      const newTitle = prompt('新しいタスク名を入力してください', task.title);
+      if (newTitle !== null) {
+        task.title = newTitle;
+        render();
+      }
+    });
+    
+
+    if (task.dueDate) {
+      const dueDate = document.createElement('time');
+      dueDate.className = 'due-date';
+      dueDate.dateTime = task.dueDate;
+      dueDate.textContent = `期限: ${task.dueDate}`;
+      li.appendChild(dueDate);
+    }
 
     if (task.dueDate) {
       const dueDate = document.createElement('span');
@@ -81,7 +115,7 @@ function render() {
       render();
     });
 
-    li.append(deleteButton);
+    li.append(checkbox, span, editButton, deleteButton);
     list.appendChild(li);
   });
 
