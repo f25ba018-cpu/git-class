@@ -13,6 +13,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 **まだない機能（＝ Issue の課題）:** 期限日、フィルタ、保存、編集、検索
 =======
 **まだない機能（＝ Issue の課題）:** フィルタ、保存、編集、検索
@@ -23,6 +24,9 @@
 =======
 **まだない機能（＝ Issue の課題）:** 期限日、フィルタ、保存、編集、検索
 >>>>>>> parent of af22c51 (Merge branch 'main' into edit-task)
+=======
+**まだない機能（＝ Issue の課題）:** フィルタ、保存、編集、検索
+>>>>>>> parent of c440965 (Merge branch 'main' into dev-koike)
 
 ## ファイル構成
 
