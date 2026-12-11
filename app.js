@@ -3,12 +3,26 @@
 // 改善は GitHub の Issue を1つずつ担当して進めてください。
 
 let tasks = [];
-let nextId = 1;
+try {
+  const savedTasks = JSON.parse(localStorage.getItem('tasks'));
+  if (Array.isArray(savedTasks)) {
+    tasks = savedTasks;
+  }
+} catch (error) {
+  tasks = [];
+}
+
+let nextId = tasks.length
+  ? Math.max(...tasks.map((task) => Number(task.id) || 0)) + 1
+  : 1;
 let currentFilter = 'all';
+let keyword = '';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
-const dueDateInput = document.getElementById('due-date-input');
+const dueDateInput =
+  document.getElementById('due-date-input') ||
+  document.getElementById('due-date');
 const searchInput = document.getElementById('search-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
@@ -17,12 +31,17 @@ const filterButtons = document.querySelectorAll('.filter-button');
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     currentFilter = button.dataset.filter;
+    filterButtons.forEach((filterButton) => {
+      const active = filterButton === button;
+      filterButton.classList.toggle('active', active);
+      filterButton.setAttribute('aria-pressed', String(active));
+    });
     render();
   });
 });
 
 searchInput.addEventListener('input', () => {
-  keyword = searchInput.value;
+  keyword = searchInput.value.trim().toLower();
   render();
 });
 
@@ -53,7 +72,13 @@ function render() {
     String(today.getDate()).padStart(2, '0'),
   ].join('-');
 
-  const sortedTasks = [...tasks].sort((a, b) => {
+  const filteredTasks = tasks.filter((task) => {
+    if (currentFilter === 'incomplete' && task.done) return false;
+    if (currentFilter === 'completed' && !task.done) return false;
+    return task.title.toLowerCase().includes(keyword);
+  });
+
+  const sortedTasks = [...filteredTasks].sort((a, b) => {
     if (!a.dueDate) return b.dueDate ? 1 : 0;
     if (!b.dueDate) return -1;
     return a.dueDate.localeCompare(b.dueDate);
@@ -84,27 +109,19 @@ function render() {
     editButton.addEventListener('click', () => {
       const newTitle = prompt('新しいタスク名を入力してください', task.title);
       if (newTitle !== null) {
-        task.title = newTitle;
+        const trimmedTitle = newTitle.trim();
+        if (!trimmedTitle) return;
+        task.title = trimmedTitle;
         render();
       }
     });
-    
 
+    let dueDate = null;
     if (task.dueDate) {
-      const dueDate = document.createElement('time');
+      dueDate = document.createElement('time');
       dueDate.className = 'due-date';
       dueDate.dateTime = task.dueDate;
       dueDate.textContent = `期限: ${task.dueDate}`;
-      li.appendChild(dueDate);
-    }
-
-    if (task.dueDate) {
-      const dueDate = document.createElement('span');
-      dueDate.className = 'due-date';
-      dueDate.textContent = task.dueDate;
-      li.append(checkbox, span, dueDate);
-    } else {
-      li.append(checkbox, span);
     }
 
     const deleteButton = document.createElement('button');
@@ -115,7 +132,9 @@ function render() {
       render();
     });
 
-    li.append(checkbox, span, editButton, deleteButton);
+    li.append(checkbox, span);
+    if (dueDate) li.appendChild(dueDate);
+    li.append(editButton, deleteButton);
     list.appendChild(li);
   });
 

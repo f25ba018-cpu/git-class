@@ -131,6 +131,11 @@ h1 {
   color: #999;
 }
 
+.task-list li.overdue {
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
 .task-text {
   flex: 1;
 }
