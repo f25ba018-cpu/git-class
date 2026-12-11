@@ -24,7 +24,19 @@ form.addEventListener('submit', (event) => {
 function render() {
   list.innerHTML = '';
 
-  tasks.forEach((task) => {
+  const visibleTasks = tasks.filter((task) => {
+    if (currentFilter === 'incomplete') return !task.done;
+    if (currentFilter === 'completed') return task.done;
+    return true;
+  });
+
+  filterButtons.forEach((button) => {
+    const isActive = button.dataset.filter === currentFilter;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+
+  visibleTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
 
@@ -40,6 +52,7 @@ function render() {
     span.className = 'task-text';
     span.textContent = task.title;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     //編集
     const editButton = document.createElement('button');
@@ -54,6 +67,8 @@ function render() {
     });
     
 >>>>>>> parent of af22c51 (Merge branch 'main' into edit-task)
+=======
+>>>>>>> parent of dc2ce4a (Merge pull request #7 from f25ba018-cpu/dev-koike)
 
     const deleteButton = document.createElement('button');
     deleteButton.className = 'delete-button';
