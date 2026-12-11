@@ -8,6 +8,7 @@ let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
+const dueDateInput = document.getElementById('due-date');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
 const filterButtons = document.querySelectorAll('.filter-button');
@@ -24,28 +25,28 @@ form.addEventListener('submit', (event) => {
   const title = input.value.trim();
   if (!title) return;
 
-  tasks.push({ id: nextId, title: title, done: false });
+  tasks.push({
+    id: nextId,
+    title: title,
+    done: false,
+    dueDate: dueDateInput.value || null
+  });
   nextId += 1;
   input.value = '';
+  dueDateInput.value = '';
   render();
 });
 
 function render() {
   list.innerHTML = '';
 
-  const visibleTasks = tasks.filter((task) => {
-    if (currentFilter === 'incomplete') return !task.done;
-    if (currentFilter === 'completed') return task.done;
-    return true;
+  const sortedTasks = [...tasks].sort((a, b) => {
+    if (!a.dueDate) return b.dueDate ? 1 : 0;
+    if (!b.dueDate) return -1;
+    return a.dueDate.localeCompare(b.dueDate);
   });
 
-  filterButtons.forEach((button) => {
-    const isActive = button.dataset.filter === currentFilter;
-    button.classList.toggle('active', isActive);
-    button.setAttribute('aria-pressed', String(isActive));
-  });
-
-  visibleTasks.forEach((task) => {
+  sortedTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
 
@@ -60,6 +61,14 @@ function render() {
     const span = document.createElement('span');
     span.className = 'task-text';
     span.textContent = task.title;
+
+    if (task.dueDate) {
+      const dueDate = document.createElement('time');
+      dueDate.className = 'due-date';
+      dueDate.dateTime = task.dueDate;
+      dueDate.textContent = `期限: ${task.dueDate}`;
+      li.appendChild(dueDate);
+    }
 
     const deleteButton = document.createElement('button');
     deleteButton.className = 'delete-button';
