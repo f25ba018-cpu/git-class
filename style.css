@@ -28,6 +28,7 @@ h1 {
 
 .add-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -51,6 +52,20 @@ h1 {
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 8px;
+}
+
+#task-input {
+  flex: 1 1 180px;
+}
+
+#due-date {
+  flex: 0 1 150px;
+  min-width: 130px;
+}
+
+.add-form label {
+  align-self: center;
+  color: #555;
 }
 
 .add-form button {
@@ -120,32 +135,24 @@ h1 {
   flex: 1;
 }
 
-.due-date {
-  color: #666;
-  font-size: 13px;
-}
-
-.task-list li.overdue {
-  color: #b91c1c;
-  background: #fee2e2;
-}
-
-.task-list li.overdue .due-date {
-  color: #b91c1c;
-}
-
-.delete-button {
+.delete-button,.edit-button {
   border: 1px solid #ddd;
   border-radius: 6px;
   background: #fff;
   padding: 4px 10px;
   cursor: pointer;
 }
-
-.delete-button:hover {
-  background: #fee;
+.delete-button{
+  background: #dc143c;
+  border-color: #a4112e;
+  color: #fff;
 }
-
+.edit-button:hover {
+  background: #eee;
+}
+.delete-button:hover{
+  background: #c11235;
+}
 .note {
   margin-top: 20px;
   font-size: 13px;

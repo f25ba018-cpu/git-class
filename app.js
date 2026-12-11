@@ -35,7 +35,7 @@ form.addEventListener('submit', (event) => {
     id: nextId,
     title: title,
     done: false,
-    dueDate: dueDateInput.value,
+    dueDate: dueDateInput.value || null
   });
   nextId += 1;
   input.value = '';
@@ -53,19 +53,13 @@ function render() {
     String(today.getDate()).padStart(2, '0'),
   ].join('-');
 
-  const visibleTasks = tasks.filter((task) => {
-    if (currentFilter === 'incomplete') return !task.done;
-    if (currentFilter === 'completed') return task.done;
-    return true;
+  const sortedTasks = [...tasks].sort((a, b) => {
+    if (!a.dueDate) return b.dueDate ? 1 : 0;
+    if (!b.dueDate) return -1;
+    return a.dueDate.localeCompare(b.dueDate);
   });
 
-  filterButtons.forEach((button) => {
-    const isActive = button.dataset.filter === currentFilter;
-    button.classList.toggle('active', isActive);
-    button.setAttribute('aria-pressed', String(isActive));
-  });
-
-  visibleTasks.forEach((task) => {
+  sortedTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
     if (!task.done && task.dueDate && task.dueDate < todayString) {
@@ -83,6 +77,26 @@ function render() {
     const span = document.createElement('span');
     span.className = 'task-text';
     span.textContent = task.title;
+    //編集
+    const editButton = document.createElement('button');
+    editButton.className = 'edit-button';
+    editButton.textContent = '編集';
+    editButton.addEventListener('click', () => {
+      const newTitle = prompt('新しいタスク名を入力してください', task.title);
+      if (newTitle !== null) {
+        task.title = newTitle;
+        render();
+      }
+    });
+    
+
+    if (task.dueDate) {
+      const dueDate = document.createElement('time');
+      dueDate.className = 'due-date';
+      dueDate.dateTime = task.dueDate;
+      dueDate.textContent = `期限: ${task.dueDate}`;
+      li.appendChild(dueDate);
+    }
 
     if (task.dueDate) {
       const dueDate = document.createElement('span');
@@ -101,7 +115,7 @@ function render() {
       render();
     });
 
-    li.append(deleteButton);
+    li.append(checkbox, span, editButton, deleteButton);
     list.appendChild(li);
   });
 
