@@ -4,11 +4,20 @@
 
 let tasks = [];
 let nextId = 1;
+let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
+const filterButtons = document.querySelectorAll('.filter-button');
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    render();
+  });
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -24,7 +33,19 @@ form.addEventListener('submit', (event) => {
 function render() {
   list.innerHTML = '';
 
-  tasks.forEach((task) => {
+  const visibleTasks = tasks.filter((task) => {
+    if (currentFilter === 'incomplete') return !task.done;
+    if (currentFilter === 'completed') return task.done;
+    return true;
+  });
+
+  filterButtons.forEach((button) => {
+    const isActive = button.dataset.filter === currentFilter;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+
+  visibleTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
 
