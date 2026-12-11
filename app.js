@@ -2,9 +2,9 @@
 // 授業用の出発点です。わざとシンプルに作ってあります。
 // 改善は GitHub の Issue を1つずつ担当して進めてください。
 
-const savedTasks = localStorage.getItem('tasks');
-let tasks = savedTasks ? JSON.parse(savedTasks) : [];
-let nextId = tasks.reduce((maxId, task) => Math.max(maxId, task.id), 0) + 1;
+let tasks = [];
+let nextId = 1;
+let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
@@ -12,6 +12,14 @@ const dueDateInput = document.getElementById('due-date-input');
 const searchInput = document.getElementById('search-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
+const filterButtons = document.querySelectorAll('.filter-button');
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    render();
+  });
+});
 
 searchInput.addEventListener('input', () => {
   keyword = searchInput.value;
@@ -45,7 +53,19 @@ function render() {
     String(today.getDate()).padStart(2, '0'),
   ].join('-');
 
-  tasks.filter((task) => task.title.includes(keyword)).forEach((task) => {
+  const visibleTasks = tasks.filter((task) => {
+    if (currentFilter === 'incomplete') return !task.done;
+    if (currentFilter === 'completed') return task.done;
+    return true;
+  });
+
+  filterButtons.forEach((button) => {
+    const isActive = button.dataset.filter === currentFilter;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+
+  visibleTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
     if (!task.done && task.dueDate && task.dueDate < todayString) {
