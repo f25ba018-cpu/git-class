@@ -41,7 +41,7 @@ filterButtons.forEach((button) => {
 });
 
 searchInput.addEventListener('input', () => {
-  keyword = searchInput.value.trim().toLower();
+  keyword = searchInput.value.toLowerCase();
   render();
 });
 
