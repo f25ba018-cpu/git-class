@@ -24,7 +24,19 @@ form.addEventListener('submit', (event) => {
 function render() {
   list.innerHTML = '';
 
-  tasks.forEach((task) => {
+  const visibleTasks = tasks.filter((task) => {
+    if (currentFilter === 'incomplete') return !task.done;
+    if (currentFilter === 'completed') return task.done;
+    return true;
+  });
+
+  filterButtons.forEach((button) => {
+    const isActive = button.dataset.filter === currentFilter;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+
+  visibleTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
 
