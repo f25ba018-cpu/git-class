@@ -81,24 +81,24 @@ h1 {
   flex: 1;
 }
 
-.delete-button,.edit-button {
+.due-date {
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.delete-button {
   border: 1px solid #ddd;
   border-radius: 6px;
   background: #fff;
   padding: 4px 10px;
   cursor: pointer;
 }
-.delete-button{
-  background: #dc143c;
-  border-color: #a4112e;
-  color: #fff;
+
+.delete-button:hover {
+  background: #fee;
 }
-.edit-button:hover {
-  background: #eee;
-}
-.delete-button:hover{
-  background: #c11235;
-}
+
 .note {
   margin-top: 20px;
   font-size: 13px;
