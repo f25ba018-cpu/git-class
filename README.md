@@ -10,27 +10,7 @@
 - タスクの削除
 - 件数の表示（タスク：○件 ／ 完了：○件）
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 **まだない機能（＝ Issue の課題）:** 期限日、フィルタ、保存、編集、検索
-=======
-**まだない機能（＝ Issue の課題）:** フィルタ、保存、編集、検索
->>>>>>> parent of c440965 (Merge branch 'main' into dev-koike)
-=======
-**まだない機能（＝ Issue の課題）:** 期限日、フィルタ、保存、編集、検索
->>>>>>> parent of c3136b9 (Merge pull request #6 from f25ba018-cpu/dev山口)
-=======
-**まだない機能（＝ Issue の課題）:** 期限日、フィルタ、保存、編集、検索
->>>>>>> parent of af22c51 (Merge branch 'main' into edit-task)
-=======
-**まだない機能（＝ Issue の課題）:** フィルタ、保存、編集、検索
->>>>>>> parent of c440965 (Merge branch 'main' into dev-koike)
-=======
-**まだない機能（＝ Issue の課題）:** 期限日、フィルタ、保存、編集、検索
->>>>>>> parent of c3136b9 (Merge pull request #6 from f25ba018-cpu/dev山口)
 
 ## ファイル構成
 
