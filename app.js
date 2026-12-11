@@ -8,7 +8,8 @@ let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
-const dueDateInput = document.getElementById('due-date');
+const dueDateInput = document.getElementById('due-date-input');
+const searchInput = document.getElementById('search-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
 const filterButtons = document.querySelectorAll('.filter-button');
@@ -18,6 +19,11 @@ filterButtons.forEach((button) => {
     currentFilter = button.dataset.filter;
     render();
   });
+});
+
+searchInput.addEventListener('input', () => {
+  keyword = searchInput.value;
+  render();
 });
 
 form.addEventListener('submit', (event) => {
@@ -38,7 +44,14 @@ form.addEventListener('submit', (event) => {
 });
 
 function render() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
   list.innerHTML = '';
+  const today = new Date();
+  const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+  ].join('-');
 
   const sortedTasks = [...tasks].sort((a, b) => {
     if (!a.dueDate) return b.dueDate ? 1 : 0;
@@ -49,6 +62,9 @@ function render() {
   sortedTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
+    if (!task.done && task.dueDate && task.dueDate < todayString) {
+      li.classList.add('overdue');
+    }
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -80,6 +96,15 @@ function render() {
       dueDate.dateTime = task.dueDate;
       dueDate.textContent = `期限: ${task.dueDate}`;
       li.appendChild(dueDate);
+    }
+
+    if (task.dueDate) {
+      const dueDate = document.createElement('span');
+      dueDate.className = 'due-date';
+      dueDate.textContent = task.dueDate;
+      li.append(checkbox, span, dueDate);
+    } else {
+      li.append(checkbox, span);
     }
 
     const deleteButton = document.createElement('button');
