@@ -8,6 +8,8 @@ let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
+const dueDateInput = document.getElementById('due-date-input');
+const searchInput = document.getElementById('search-input');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
 const filterButtons = document.querySelectorAll('.filter-button');
@@ -19,19 +21,37 @@ filterButtons.forEach((button) => {
   });
 });
 
+searchInput.addEventListener('input', () => {
+  keyword = searchInput.value;
+  render();
+});
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const title = input.value.trim();
   if (!title) return;
 
-  tasks.push({ id: nextId, title: title, done: false });
+  tasks.push({
+    id: nextId,
+    title: title,
+    done: false,
+    dueDate: dueDateInput.value,
+  });
   nextId += 1;
   input.value = '';
+  dueDateInput.value = '';
   render();
 });
 
 function render() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
   list.innerHTML = '';
+  const today = new Date();
+  const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+  ].join('-');
 
   const visibleTasks = tasks.filter((task) => {
     if (currentFilter === 'incomplete') return !task.done;
@@ -48,6 +68,9 @@ function render() {
   visibleTasks.forEach((task) => {
     const li = document.createElement('li');
     if (task.done) li.classList.add('done');
+    if (!task.done && task.dueDate && task.dueDate < todayString) {
+      li.classList.add('overdue');
+    }
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -61,6 +84,15 @@ function render() {
     span.className = 'task-text';
     span.textContent = task.title;
 
+    if (task.dueDate) {
+      const dueDate = document.createElement('span');
+      dueDate.className = 'due-date';
+      dueDate.textContent = task.dueDate;
+      li.append(checkbox, span, dueDate);
+    } else {
+      li.append(checkbox, span);
+    }
+
     const deleteButton = document.createElement('button');
     deleteButton.className = 'delete-button';
     deleteButton.textContent = '削除';
@@ -69,7 +101,7 @@ function render() {
       render();
     });
 
-    li.append(checkbox, span, deleteButton);
+    li.append(deleteButton);
     list.appendChild(li);
   });
 
