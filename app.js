@@ -2,9 +2,15 @@
 // 授業用の出発点です。わざとシンプルに作ってあります。
 // 改善は GitHub の Issue を1つずつ担当して進めてください。
 
+<<<<<<< HEAD
 const savedTasks = localStorage.getItem('tasks');
 let tasks = savedTasks ? JSON.parse(savedTasks) : [];
 let nextId = tasks.reduce((maxId, task) => Math.max(maxId, task.id), 0) + 1;
+=======
+let tasks = [];
+let nextId = 1;
+let keyword = '';
+>>>>>>> 4a824c4 (Issue 5)
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
