@@ -28,6 +28,7 @@ h1 {
 
 .add-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -37,6 +38,20 @@ h1 {
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 8px;
+}
+
+#task-input {
+  flex: 1 1 180px;
+}
+
+#due-date {
+  flex: 0 1 150px;
+  min-width: 130px;
+}
+
+.add-form label {
+  align-self: center;
+  color: #555;
 }
 
 .add-form button {
@@ -79,6 +94,12 @@ h1 {
 
 .task-text {
   flex: 1;
+}
+
+.due-date {
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .delete-button {
