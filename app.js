@@ -4,12 +4,21 @@
 
 let tasks = [];
 let nextId = 1;
+let currentFilter = 'all';
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('task-input');
 const dueDateInput = document.getElementById('due-date');
 const list = document.getElementById('task-list');
 const count = document.getElementById('count');
+const filterButtons = document.querySelectorAll('.filter-button');
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    render();
+  });
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
