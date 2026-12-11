@@ -39,6 +39,21 @@ function render() {
     const span = document.createElement('span');
     span.className = 'task-text';
     span.textContent = task.title;
+<<<<<<< HEAD
+=======
+    //編集
+    const editButton = document.createElement('button');
+    editButton.className = 'edit-button';
+    editButton.textContent = '編集';
+    editButton.addEventListener('click', () => {
+      const newTitle = prompt('新しいタスク名を入力してください', task.title);
+      if (newTitle !== null) {
+        task.title = newTitle;
+        render();
+      }
+    });
+    
+>>>>>>> parent of af22c51 (Merge branch 'main' into edit-task)
 
     const deleteButton = document.createElement('button');
     deleteButton.className = 'delete-button';
